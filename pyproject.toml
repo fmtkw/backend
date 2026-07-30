@@ -1,0 +1,19 @@
+[project]
+name = "fkf-mt-backend"
+version = "0.1.0"
+description = "Backend Django da Federação Matogrossense de Kung Fu (FKF-MT)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py", "*_test.py"]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["apps", "config", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
