@@ -18,9 +18,20 @@ source .venv/bin/activate
 pip install -r requirements-dev.txt
 cp .env.example .env
 python manage.py migrate
-python manage.py createsuperuser
+python manage.py seed_local_dev_user   # só local — ver credenciais abaixo
 python manage.py runserver
 ```
+
+**Login local do painel** (`http://localhost:3000/entrar`):
+
+| Campo | Valor padrão |
+|---|---|
+| E-mail | `admin@fkfmt.local` |
+| Senha | `DevLocal2026!` |
+
+O comando `seed_local_dev_user` **só roda** com `DJANGO_SETTINGS_MODULE=config.settings.local`. Em produção ele se recusa a executar.
+
+Alternativa manual: `python manage.py createsuperuser`
 
 Opcional (Postgres + Redis):
 
