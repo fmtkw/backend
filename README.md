@@ -73,6 +73,30 @@ apps/<dominio>/
 pytest
 ```
 
+## Deploy no Railway
+
+1. Crie um projeto e conecte este repositório.
+2. Adicione o plugin **PostgreSQL** e vincule ao serviço web.
+3. Em **Settings → Root Directory**, defina `backend`.
+4. Copie as variáveis de `.env.production.example` para **Variables** do serviço.
+5. Gere `DJANGO_SECRET_KEY` (`openssl rand -base64 48`).
+6. Ajuste `CORS_ALLOWED_ORIGINS` com a URL do frontend em produção.
+7. Para uploads persistentes, use **S3/R2** (`USE_S3_MEDIA=True`) ou monte um **Volume** em `/data/media` e defina `MEDIA_ROOT=/data/media`.
+8. Após o deploy, crie o admin: `python manage.py createsuperuser` (shell one-off no Railway).
+
+Arquivos de deploy incluídos:
+
+| Arquivo | Função |
+|---|---|
+| `railway.toml` | start command + healthcheck `/healthz` |
+| `Procfile` | fallback para Nixpacks/Heroku-style |
+| `scripts/railway-start.sh` | migrate → collectstatic → gunicorn |
+| `.env.production.example` | lista completa de variáveis |
+
+`ALLOWED_HOSTS` inclui automaticamente `healthcheck.railway.app`, `*.up.railway.app` e `RAILWAY_PUBLIC_DOMAIN`.
+
+Healthcheck: `GET /healthz` · Readiness: `GET /readyz`
+
 ## Settings
 
 | Módulo | Uso |
