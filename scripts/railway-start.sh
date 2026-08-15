@@ -3,6 +3,12 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+# Volumes are only mounted at runtime, so the media dir is created here, not at build.
+if [[ -n "${MEDIA_ROOT:-}" ]]; then
+  echo "Preparing media directory at ${MEDIA_ROOT}…"
+  mkdir -p "${MEDIA_ROOT}"
+fi
+
 echo "Running migrations…"
 python manage.py migrate --noinput
 

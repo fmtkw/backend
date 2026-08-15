@@ -85,13 +85,14 @@ def configure_storages(env, *, settings: dict[str, Any]) -> None:
     media_root = env("MEDIA_ROOT", default=str(_get(settings, "MEDIA_ROOT")))
     _set(settings, "MEDIA_ROOT", media_root)
 
+    # No OPTIONS: FileSystemStorage then reads MEDIA_ROOT/MEDIA_URL from settings,
+    # where Django has already normalised MEDIA_URL to a leading slash.
     _set(
         settings,
         "STORAGES",
         {
             "default": {
                 "BACKEND": "django.core.files.storage.FileSystemStorage",
-                "OPTIONS": {"location": media_root, "base_url": _get(settings, "MEDIA_URL")},
             },
             "staticfiles": {
                 "BACKEND": staticfiles_backend,
